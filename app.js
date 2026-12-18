@@ -9,7 +9,7 @@ const AMDA_CONFIG = {
   // Verifica la cantidad exacta de sobres/porciones en tu ficha de Dropanas (ID 21377) y ajusta este número si cambia.
   servingsPerPack: 20,
   // Pega aquí tu ID de Meta Pixel cuando lo tengas (ej. '123456789012345'). Déjalo vacío para desactivarlo.
-  metaPixelId: '',
+  metaPixelId: '1886103602572856',
   offers: {
     pack1: {
       id: 'pack1',
