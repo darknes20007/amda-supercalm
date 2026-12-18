@@ -511,12 +511,12 @@ function validateOrderForm(form) {
     setFieldError('ciudad-otra', '');
   }
 
-  markError('modalidad', modalidad ? '' : 'Selecciona tu agencia o modalidad de envío.');
+  markError('modalidad', modalidad ? '' : 'Selecciona tu agencia de retiro (MRW, Zoom o Tealca).');
   markError(
     'direccion',
     direccion.length >= 8
       ? ''
-      : 'Escribe tu dirección exacta o nombre de agencia MRW / Zoom / Tealca.'
+      : 'Indica el nombre o dirección de la agencia MRW, Zoom o Tealca donde retirarás.'
   );
 
   if (firstInvalid) {
@@ -561,8 +561,8 @@ function buildWhatsAppUrl(orderData) {
     `• *WhatsApp / Teléfono:* ${orderData.telefono}`,
     `• *Estado:* ${orderData.estado}`,
     `• *Ciudad:* ${orderData.ciudad}`,
-    `• *Agencia / Modalidad:* ${orderData.modalidad}`,
-    `• *Dirección o Referencia:* ${orderData.direccion}`,
+    `• *Agencia de retiro:* ${orderData.modalidad}`,
+    `• *Sucursal / Referencia:* ${orderData.direccion}`,
     '',
     'Quedo atento/a a la confirmación para despachar mi paquete. ✅'
   ];
