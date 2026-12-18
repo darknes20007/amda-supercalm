@@ -291,17 +291,13 @@
         </div>
       </section>
 
-      <!-- ACCIÓN (FORMULARIO COD 1 PASO ESTILO RELEASIT) -->
+      <!-- ACCIÓN (FORMULARIO COD 1 PASO ESTILO CHECKOUT VENEZUELA) -->
       <section id="pedir" class="section">
         <div class="container">
           <div class="order-wrapper">
             <div class="order-header">
-              <span class="section-eyebrow">Oferta con Envío Incluido</span>
-              <h2>Haz tu pedido contra entrega</h2>
-              <p>
-                Selecciona tu pack y completa tus datos para confirmarlo directo en nuestro
-                WhatsApp oficial.
-              </p>
+              <span class="order-eyebrow">PAGO EN LA ENTREGA · ENVÍO GRATIS</span>
+              <h2>Completa tu envío nacional</h2>
             </div>
 
             <div class="bundle-list" role="radiogroup" aria-label="Elige tu promoción">
@@ -362,116 +358,162 @@
               </label>
             </div>
 
-            <div class="summary-box" aria-live="polite">
-              <div class="summary-row">
-                <span>Selección actual:</span>
-                <strong id="summary-pack">2 Unidades — Rutina Completa</strong>
+            <div class="selected-pack-box" aria-live="polite">
+              <div>
+                <span class="selected-pack-caption">Pack seleccionado:</span>
+                <strong id="selected-pack-label" class="selected-pack-name">
+                  2 Unidades — Rutina Completa
+                </strong>
               </div>
-              <div class="summary-row">
-                <span>Envío nacional + Pago al recibir:</span>
-                <span id="summary-savings" class="summary-savings">
-                  Ahorras $8 USD · Envío incluido
-                </span>
-              </div>
-              <div class="summary-row summary-total">
-                <span>Total a pagar al recibir:</span>
-                <span id="summary-total">$42 USD</span>
-              </div>
+              <span id="selected-pack-price" class="selected-pack-price">$42 USD</span>
             </div>
 
             <form id="cod-order-form" novalidate>
               <div class="form-grid">
-                <div class="field-group">
+                <div class="field-group field-full">
                   <label for="nombre">Nombre y Apellido *</label>
                   <input
                     id="nombre"
                     name="nombre"
                     type="text"
                     autocomplete="name"
-                    placeholder="Ej. María Fernanda Pérez"
+                    placeholder="Ej: Carlos Pérez"
                     required
                   />
                   <span id="error-nombre" class="field-error" role="alert"></span>
                 </div>
 
                 <div class="field-group">
-                  <label for="telefono">WhatsApp / Teléfono *</label>
+                  <label for="telefono">WhatsApp Celular *</label>
                   <input
                     id="telefono"
                     name="telefono"
                     type="tel"
                     autocomplete="tel"
-                    placeholder="Ej. 0412 123 4567"
+                    placeholder="Ej: 0412-1234567"
                     required
                   />
+                  <span class="field-helper">
+                    Te vamos a contactar por WhatsApp o llamada para confirmar a este número.
+                  </span>
                   <span id="error-telefono" class="field-error" role="alert"></span>
                 </div>
 
                 <div class="field-group">
-                  <label for="cedula">Cédula (opcional, agiliza guía MRW/Zoom)</label>
+                  <label for="cedula">Cédula (Requisito envío) *</label>
                   <input
                     id="cedula"
                     name="cedula"
                     type="text"
-                    placeholder="Ej. V-24.123.456"
+                    placeholder="Ej: V-18.500.234"
+                    required
                   />
+                  <span id="error-cedula" class="field-error" role="alert"></span>
                 </div>
 
                 <div class="field-group">
                   <label for="estado">Estado *</label>
                   <select id="estado" name="estado" required>
-                    <option value="">Selecciona tu estado</option>
+                    <option value="">-- Elige tu Estado --</option>
                   </select>
                   <span id="error-estado" class="field-error" role="alert"></span>
                 </div>
 
                 <div class="field-group">
-                  <label for="ciudad">Ciudad o Municipio *</label>
-                  <input
-                    id="ciudad"
-                    name="ciudad"
-                    type="text"
-                    placeholder="Ej. Valencia / Naguanagua"
-                    required
-                  />
+                  <label for="ciudad">Ciudad *</label>
+                  <select id="ciudad" name="ciudad" required disabled>
+                    <option value="">-- Elige tu Ciudad --</option>
+                  </select>
                   <span id="error-ciudad" class="field-error" role="alert"></span>
                 </div>
 
-                <div class="field-group">
-                  <label for="modalidad">¿Cómo prefieres recibir? *</label>
+                <div id="ciudad-otra-group" class="field-group field-full" hidden>
+                  <label for="ciudad-otra">Escribe tu ciudad o municipio *</label>
+                  <input
+                    id="ciudad-otra"
+                    name="ciudad-otra"
+                    type="text"
+                    placeholder="Ej: San Antonio de los Altos"
+                  />
+                  <span id="error-ciudad-otra" class="field-error" role="alert"></span>
+                </div>
+
+                <div class="field-group field-full">
+                  <label for="modalidad">Agencia o Modalidad de Envío *</label>
                   <select id="modalidad" name="modalidad" required>
-                    <option value="Entrega a domicilio / punto acordado">
-                      Entrega a domicilio / punto acordado
-                    </option>
                     <option value="Retiro en agencia MRW">Retiro en agencia MRW</option>
                     <option value="Retiro en agencia Zoom">Retiro en agencia Zoom</option>
-                    <option value="Express en Caracas (mismo día / 24h)">
-                      Express en Caracas (mismo día / 24h)
+                    <option value="Retiro en agencia Tealca">Retiro en agencia Tealca</option>
+                    <option value="Delivery Express en Caracas (mismo día / 24h)">
+                      Delivery Express en Caracas (mismo día / 24h)
+                    </option>
+                    <option value="Entrega a domicilio / punto acordado">
+                      Entrega a domicilio / punto acordado
                     </option>
                   </select>
                   <span id="error-modalidad" class="field-error" role="alert"></span>
                 </div>
 
                 <div class="field-group field-full">
-                  <label for="direccion">
-                    Dirección exacta (con punto de referencia) o nombre de agencia *
-                  </label>
+                  <label for="direccion">Dirección o Referencia *</label>
                   <textarea
                     id="direccion"
                     name="direccion"
-                    placeholder="Ej. Urb. El Viñedo, Calle 140, Edif. Los Pinos (frente a la panadería) — o Agencia MRW El Viñedo"
+                    placeholder="Ej: Av. Bolívar, Casa #24 (o indicar agencia MRW / Zoom / Tealca)"
                     required
                   ></textarea>
                   <span id="error-direccion" class="field-error" role="alert"></span>
                 </div>
+
+                <div class="field-group field-full">
+                  <span class="field-label-text">Pago al Recibir *</span>
+                  <div class="payment-grid" role="radiogroup" aria-label="Método de pago al recibir">
+                    <label class="payment-option">
+                      <input type="radio" name="metodoPago" value="Efectivo Divisas ($)" />
+                      <span>Efectivo Divisas ($)</span>
+                    </label>
+                    <label class="payment-option is-selected">
+                      <input type="radio" name="metodoPago" value="Pago Móvil (BCV)" checked />
+                      <span>Pago Móvil (BCV)</span>
+                    </label>
+                  </div>
+                </div>
               </div>
 
-              <button type="submit" class="btn-whatsapp">
-                Confirmar Pedido por WhatsApp — <span id="submit-btn-price">$42 USD</span>
+              <label class="order-bump-card" for="order-bump-check">
+                <span class="order-bump-left">
+                  <input id="order-bump-check" type="checkbox" />
+                  <img
+                    src="assets/hero-drink.png"
+                    alt="1 Unidad Extra de SuperCalm"
+                    class="order-bump-thumb"
+                  />
+                  <span class="order-bump-copy">
+                    <strong>Agregar 1 Unidad Extra de SuperCalm</strong>
+                    <span>Oferta exclusiva de este pedido (precio normal $25).</span>
+                  </span>
+                </span>
+                <span class="order-bump-price">+$17 USD</span>
+              </label>
+
+              <div class="confirm-callout">
+                <span class="confirm-callout-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.21 2.2Z" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Te vamos a contactar para confirmar</strong>
+                  <p>
+                    Asegúrate de colocar tu número celular correcto. Validamos tus datos y
+                    agencia antes de despachar tu paquete.
+                  </p>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-confirm">
+                Confirmar pedido · <span id="submit-btn-price">$42 USD</span>
               </button>
-              <p class="form-guarantee">
-                🔒 No te pediremos datos de tarjeta. Solo pagas cuando recibes tu paquete.
-              </p>
             </form>
 
             <div id="order-confirmation" class="order-confirmation" hidden>
